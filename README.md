@@ -82,9 +82,6 @@ module tb_mux4_gate;
 
 endmodule
 ```
-## Simulated Output Gate Level Modelling
-
-_______ Here Paste the Simulated output  ___________
 
 ---
 ### 4:1 MUX Data flow Modelling
@@ -130,9 +127,6 @@ module tb_mux4_dataflow;
 endmodule
 
 ```
-## Simulated Output Dataflow Modelling
-
-_______ Here Paste the Simulated output  ___________
 
 ---
 ### 4:1 MUX Behavioral Implementation
@@ -181,10 +175,6 @@ module tb_mux4_behavioral;
 endmodule
 
 ```
-## Simulated Output Behavioral Modelling
-
-_______ Here Paste the Simulated output  ___________
-
 
 ### 4:1 MUX Structural Implementation
 
@@ -238,6 +228,8 @@ module mux4_to_1_tb;
 endmodule
 ```
 ## Simulated Output Structural Modelling
+![sc 2025-09-17 at 8 13 11 PM](https://github.com/user-attachments/assets/a7405974-23e9-4477-929f-20c462b29f9b)
+
 
 
 ---
