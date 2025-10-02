@@ -1,4 +1,3 @@
-
 # SIMULATION AND IMPLEMENTATION OF 4:1 MULTIPLEXER
 
 ## AIM
@@ -36,199 +35,207 @@ To design and simulate a 4:1 Multiplexer (MUX) using Verilog HDL in four differe
 
 ### 4:1 MUX Gate-Level Implementation
 ```verilog
-// Gate Level Modelling - Skeleton
-module mux4_gate (
-    input  wire I0, I1, I2, I3,
-    input  wire S0, S1,
-    output wire Y
-);
-    // Declare internal wires
-
-    // Write NOT gates
-
-    // Write AND gates
-
-    // Write OR gate
-
+`timescale 1ns / 1ps
+module mux_4_1(i,s,y);
+input [3:0]i;
+input [1:0]s;
+output y;
+wire [4:1]w;
+and g1(w[1],i[0],~s[1],~s[0]);
+and g2(w[2],i[1],~s[1],s[0]);
+and g3(w[3],i[2],s[1],~s[0]);
+and g4(w[4],i[3],s[1],s[0]);
+or g5(y,w[1],w[2],w[3],w[4]);
 endmodule
 
 ```
 ### 4:1 MUX Gate-Level Implementation- Testbench
 ```verilog
-// Testbench Skeleton
-`timescale 1ns/1ps
-module tb_mux4_gate;
-
-    // Declare testbench signals
-    reg I0, I1, I2, I3;
-    reg S0, S1;
-    wire Y;
-
-    // Instantiate DUT
-    mux4_gate uut (
-        .I0(I0), .I1(I1), .I2(I2), .I3(I3),
-        .S0(S0), .S1(S1),
-        .Y(Y)
-    );
-
-    initial begin
-        // Initialize inputs
-
-        // Apply test cases
-
-        // Stop simulation
-        #10 $stop;
-    end
-
+module mux_4_1_tb;
+reg [3:0]i;
+reg [1:0]s;
+wire y;
+mux_4_1 uut(i,s,y);
+initial
+begin
+i=4'b1001;
+s=2'b00;
+#10;
+$display("selection is %b %b, output is %b",s[1],s[0],y);
+s=2'b01;
+#10;
+$display("selection is %b %b, output is %b",s[1],s[0],y);
+s=2'b10;
+#10;
+$display("selection is %b %b, output is %b",s[1],s[0],y);
+s=2'b11;
+#10;
+$display("selection is %b %b, output is %b",s[1],s[0],y);
+$finish;
+end
 endmodule
 ```
+## Simulated Output Gate Level Modelling
+
+
+<img width="1258" height="648" alt="image" src="https://github.com/user-attachments/assets/a86761a0-f92e-429f-8653-01351e20672c" />
+
+
 
 ---
 ### 4:1 MUX Data flow Modelling
 ```verilog
-// Dataflow Modelling - Skeleton
-module mux4_dataflow (
-    input  wire I0, I1, I2, I3,
-    input  wire S0, S1,
-    output wire Y
-);
-    // Write assign statement using operators
 
+`timescale 1ns / 1ps
+module mux_4_1(i, s, y);
+input [3:0]i;
+input [1:0]s;
+output y;
+assign y = (~s[1] & ~s[0] & i[0]) |
+(~s[1] & s[0] & i[1]) |
+( s[1] & ~s[0] & i[2]) |
+( s[1] & s[0] & i[3]);
 endmodule
 
 ```
 ### 4:1 MUX Data flow Modelling- Testbench
 ```verilog
-// Testbench Skeleton
-`timescale 1ns/1ps
-module tb_mux4_dataflow;
-
-    // Declare testbench signals
-    reg I0, I1, I2, I3;
-    reg S0, S1;
-    wire Y;
-
-    // Instantiate DUT
-    mux4_dataflow uut (
-        .I0(I0), .I1(I1), .I2(I2), .I3(I3),
-        .S0(S0), .S1(S1),
-        .Y(Y)
-    );
-
-    initial begin
-        // Initialize inputs
-
-        // Apply test cases
-
-        // Stop simulation
-        #10 $stop;
-    end
-
+module mux_4_1_tb;
+reg [3:0]i;
+reg [1:0]s;
+wire y;
+mux_4_1 uut(i,s,y);
+initial
+begin
+i=4'b0110;
+s=2'b00;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b01;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b10;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b11;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+$finish;
+end
 endmodule
 
 ```
+## Simulated Output Dataflow Modelling
+
+
+<img width="1256" height="650" alt="image" src="https://github.com/user-attachments/assets/a713239c-a858-4684-91a6-96f2940adbd6" />
+
 
 ---
 ### 4:1 MUX Behavioral Implementation
-```verilog
-module mux4_to_1_behavioral (
-    input wire A,
-    input wire B,
-    input wire C,
-    input wire D,
-    input wire S0,
-    input wire S1,
-    output reg Y
-);
-    always @(*) begin
-        
-    end
+```
+timescale 1ns / 1ps
+module mux_4_1(i,s,y);
+input [3:0]i;
+input [1:0]s;
+output reg y;
+always @(i,s)
+begin
+if (s[1]==0&&s[0]==0)
+y=i[0];
+else if (s[1]==0&&s[0]==1)
+y=i[1];
+else if (s[1]==1&&s[0]==0)
+y=i[2];
+else
+y=i[3];
+end
 endmodule
 ```
 ### 4:1 MUX Behavioral Modelling- Testbench
-```verilog
-// Testbench Skeleton
-`timescale 1ns/1ps
-module tb_mux4_behavioral;
-
-    // Declare testbench signals
-    reg I0, I1, I2, I3;
-    reg S0, S1;
-    wire Y;
-
-    // Instantiate DUT
-    mux4_behavioral uut (
-        .I0(I0), .I1(I1), .I2(I2), .I3(I3),
-        .S0(S0), .S1(S1),
-        .Y(Y)
-    );
-
-    initial begin
-        // Initialize inputs
-
-        // Apply test cases
-
-        // Stop simulation
-        #10 $stop;
-    end
-
+```
+module mux_4_1_tb;
+reg [3:0]i;
+reg [1:0]s;
+wire y;
+mux_4_1 uut(i,s,y);
+initial
+begin
+i=4'b1001;
+s=2'b00;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b01;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b10;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b11;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+$finish;
+end
 endmodule
 
 ```
+## Simulated Output Behavioral Modelling
+
+
+<img width="1258" height="652" alt="image" src="https://github.com/user-attachments/assets/1b2c59e3-7987-4c1e-91fb-57ead15f85c3" />
+
+
 
 ### 4:1 MUX Structural Implementation
 
 ![image](https://github.com/user-attachments/assets/eea81c2c-7dfa-43aa-9cea-1ab4ed54db6c)
 
 
-```verilog
-module mux2_to_1 (
-    input wire A,
-    input wire B,
-    input wire S,
-    output wire Y
-);
-    assign Y = S ? B : A;
+```
+`timescale 1ns / 1ps
+module mux_2_1(input a, input b, input s, output y);
+assign y =(~s & a)|(s & b);
 endmodule
-
-module mux4_to_1_structural (
-    input wire A,
-    input wire B,
-    input wire C,
-    input wire D,
-    input wire S0,
-    input wire S1,
-    output wire Y
-);
-
-
-
-
+module mux_4_1(i, s, y);
+input [3:0] i;
+input [1:0] s;
+output y;
+wire w1, w2;
+mux_2_1 m1(i[0], i[1],s[0], w1);
+mux_2_1 m2(i[2], i[3],s[0], w2);
+mux_2_1 m3(w1,w2, s[1], y);
 endmodule
 ```
 ### Testbench Implementation
-```verilog
-`timescale 1ns / 1ps
-
-module mux4_to_1_tb;
-    reg A, B, C, D, S0, S1;
-    wire Y_gate, Y_dataflow, Y_behavioral, Y_structural;
-
-    
-
-    initial begin
-        A = 0; B = 0; C = 0; D = 0; S0 = 0; S1 = 0;
-
-      
-        #10 $stop;
-    end
-
-   
-    end
+```
+module mux_4_1_tb;
+reg [3:0]i;
+reg [1:0]s;
+wire y;
+mux_4_1 uut(i,s,y);
+initial
+begin
+i=4'b1010;
+s=2'b00;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b01;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b10;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+s=2'b11;
+#20;
+$display("Selection is %b %b, Output is %b",s[1],s[0],y);
+$finish;
+end
 endmodule
 ```
 ## Simulated Output Structural Modelling
-![sc 2025-09-17 at 8 13 11 PM](https://github.com/user-attachments/assets/a7405974-23e9-4477-929f-20c462b29f9b)
+
+
+<img width="1033" height="622" alt="image" src="https://github.com/user-attachments/assets/abb1bbac-d1b7-4a8e-96e5-4994bca22a60" />
 
 
 
@@ -236,3 +243,4 @@ endmodule
 ### CONCLUSION
 
 In this experiment, a 4:1 Multiplexer was successfully designed and simulated using Verilog HDL across four different modeling styles: Gate-Level, Data Flow, Behavioral, and Structural.The simulation results verified the correct functionality of the MUX, with all implementations producing identical outputs for the given input conditions.
+
